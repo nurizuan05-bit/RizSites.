@@ -1,0 +1,1308 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Personal Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f4f4f2;
+    color: #080808;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+section {
+    padding: 90px 6%;
+}
+
+.section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 55px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #888;
+    margin-bottom: 12px;
+}
+
+/* NAVIGATION */
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    color: white;
+}
+
+.logo {
+    font-family: 'Oswald';
+    font-size: 30px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    font-size: 10px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #999;
+}
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    min-height: 650px;
+    background: #050505;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 6%;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        #050505 10%,
+        rgba(0,0,0,.8) 50%,
+        transparent 100%
+    );
+}
+
+.hero-image {
+    position: absolute;
+    right: 5%;
+    bottom: 0;
+    height: 90%;
+    width: 45%;
+    object-fit: cover;
+    object-position: top;
+    filter: grayscale(100%);
+    opacity: .7;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-family: 'Oswald';
+    font-size: clamp(55px, 8vw, 100px);
+    line-height: .95;
+    text-transform: uppercase;
+}
+
+.hero-content p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 25px 0;
+    max-width: 400px;
+}
+
+.btn {
+    display: inline-block;
+    border: 1px solid white;
+    padding: 14px 25px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    color: black;
+}
+
+/* ABOUT SECTION */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+.about-text h3 {
+    font-family: 'Oswald';
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    font-size: 13px;
+    color: #666;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.bio-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+}
+
+.bio-list div {
+    font-size: 12px;
+}
+
+.bio-list span {
+    display: block;
+    color: #999;
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+/* FAMILY SECTION */
+.dark {
+    background: #080808;
+    color: white;
+}
+
+.family-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.family-card {
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+    background: #222;
+}
+
+.family-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    opacity: .7;
+    transition: .5s;
+}
+
+.family-card:hover img {
+    transform: scale(1.08);
+}
+
+.family-card h3 {
+    position: absolute;
+    bottom: 25px;
+    left: 20px;
+    font-family: 'Oswald';
+    font-size: 28px;
+}
+
+/* SKILLS SECTION */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.skill-bar {
+    height: 5px;
+    background: #ddd;
+}
+
+.skill-progress {
+    height: 100%;
+    background: black;
+    animation: grow 2s ease;
+}
+
+@keyframes grow {
+    from { width: 0; }
+}
+
+/* EDUCATION & EXPERIENCE */
+.timeline {
+    border-top: 1px solid #444;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 30px;
+    padding: 30px 0;
+    border-bottom: 1px solid #444;
+}
+
+.timeline-item h3 {
+    font-family: 'Oswald';
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.timeline-item p {
+    font-size: 12px;
+    color: #aaa;
+    line-height: 1.8;
+}
+
+.timeline-date {
+    color: #999;
+    font-size: 12px;
+}
+
+/* GALLERY */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: .5s;
+}
+
+.gallery-grid img:hover {
+    filter: grayscale(0%);
+    transform: scale(1.02);
+}
+
+/* VIDEO */
+.video-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #222;
+}
+
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* CONTACT */
+.contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.contact h2 {
+    font-family: 'Oswald';
+    font-size: 75px;
+    line-height: .95;
+}
+
+.contact-info {
+    margin-top: 25px;
+    color: #aaa;
+    font-size: 13px;
+    line-height: 2;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+input, textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #555;
+    padding: 15px 0;
+    color: white;
+    outline: none;
+    font-family: inherit;
+}
+
+textarea {
+    height: 120px;
+}
+
+form button {
+    background: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* FOOTER */
+footer {
+    background: black;
+    color: #888;
+    padding: 25px 6%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+}
+
+/* MUSIC BUTTON */
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 200;
+    background: white;
+    color: black;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+/* ANIMATIONS */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: all .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==================================================
+   ADDITIONAL ANIMATIONS
+   Design asal dikekalkan
+================================================== */
+
+/* HERO IMAGE FLOATING */
+.hero-image {
+    animation: heroFloat 5s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* HERO TEXT ANIMATION */
+.hero-content h1 {
+    animation: heroText 1.2s ease both;
+}
+
+.hero-content .subtitle {
+    animation: fadeIn 1s ease .3s both;
+}
+
+.hero-content > p:not(.subtitle) {
+    animation: fadeIn 1s ease .8s both;
+}
+
+.hero-content .btn {
+    animation: fadeIn 1s ease 1s both;
+}
+
+@keyframes heroText {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+        letter-spacing: 8px;
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+        letter-spacing: normal;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* NAVIGATION HOVER ANIMATION */
+nav a {
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 1px;
+    background: white;
+    left: 0;
+    bottom: -6px;
+    transition: width .4s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* LOGO ANIMATION */
+.logo {
+    animation: logoFade 1.2s ease both;
+}
+
+@keyframes logoFade {
+    from {
+        opacity: 0;
+        transform: rotate(-20deg) scale(.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+    }
+}
+
+/* BUTTON HOVER ANIMATION */
+.btn,
+form button,
+.music-btn {
+    transition: all .4s ease;
+}
+
+.btn:hover,
+form button:hover {
+    transform: translateY(-5px);
+}
+
+.music-btn:hover {
+    transform: scale(1.08);
+}
+
+/* IMAGE ZOOM ANIMATION */
+.about img,
+.gallery-grid img,
+.family-card img {
+    transition: transform .7s ease, filter .7s ease;
+}
+
+.about img:hover {
+    transform: scale(1.04);
+    filter: grayscale(0%);
+}
+
+/* GALLERY IMAGE HOVER */
+.gallery-grid img {
+    cursor: pointer;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.04);
+}
+
+/* TIMELINE ANIMATION */
+.timeline-item {
+    transition: transform .5s ease, padding-left .5s ease;
+}
+
+.timeline-item:hover {
+    transform: translateX(10px);
+}
+
+/* SKILL BAR ANIMATION */
+.skill-progress {
+    transform-origin: left;
+    animation: skillGrow 2s ease both;
+}
+
+@keyframes skillGrow {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* SECTION TITLE ANIMATION */
+.section-title {
+    transition: letter-spacing .5s ease;
+}
+
+.section-title:hover {
+    letter-spacing: 3px;
+}
+
+/* VIDEO ANIMATION */
+.video-container {
+    overflow: hidden;
+    transition: transform .5s ease;
+}
+
+.video-container:hover {
+    transform: scale(1.01);
+}
+
+/* CONTACT INPUT ANIMATION */
+input,
+textarea {
+    transition: border-color .4s ease;
+}
+
+input:focus,
+textarea:focus {
+    border-bottom-color: white;
+}
+
+/* MUSIC BUTTON PULSE */
+.music-btn {
+    animation: musicPulse 2.5s infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255,255,255,.15);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(255,255,255,0);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 768px) {
+
+    header {
+        padding: 20px 5%;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 5%;
+        background: #111;
+        width: 90%;
+        padding: 25px;
+        flex-direction: column;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 25px;
+    }
+
+    .hero {
+        min-height: 700px;
+        padding: 0 5%;
+    }
+
+    .hero-image {
+        width: 85%;
+        opacity: .4;
+    }
+
+    .hero-content h1 {
+        font-size: 58px;
+    }
+
+    section {
+        padding: 65px 5%;
+    }
+
+    .about,
+    .contact {
+        grid-template-columns: 1fr;
+    }
+
+    .family-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .section-title {
+        font-size: 42px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* ACCESSIBILITY: REDUCE MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+
+    <div class="logo">RizSites.</div>
+
+    <button class="menu-btn" id="menuBtn"></button>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">Biodata</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+
+    <img class="hero-image"
+    src="gambar/gambarrumah.jpeg" alt="My Profile">
+
+    <div class="hero-content reveal">
+
+        <p class="subtitle"></p>
+
+        <h1>
+            MY LIFE.<br>
+            MY STORY.<br>
+            MY JOURNEY.
+        </h1>
+
+        <p>
+            Welcome to my personal portfolio.
+            Discover my background, family,
+            education, skills and experiences.
+        </p>
+
+        <a href="#about" class="btn">
+            EXPLORE MY PORTFOLIO →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- BIODATA -->
+<section id="about">
+
+    <p class="subtitle"></p>
+
+    <h2 class="section-title">ABOUT ME</h2>
+
+    <div class="about">
+
+        <img src="gambar/gambarhome.jpeg" alt="About Me">
+
+        <div class="about-text">
+
+            <h3>MUHAMMAD NURIZUAN BIN BAHARI</h3>
+
+        
+
+            <div class="bio-list">
+
+                <div>
+                    <span>FULL NAME</span>
+                    MUHAMMAD NURIZUAN BIN BAHARI
+                </div>
+
+                <div>
+                    <span>NICKNAME</span>
+                    RIZ
+                </div>
+
+                <div>
+                    <span>DATE OF BIRTH</span>
+                    13/12/2005
+                </div>
+
+                <div>
+                    <span>PLACE OF BIRTH</span>
+                    HOSPITAL SULTANAH AMINAH , HSA 
+                </div>
+
+                <div>
+                    <span>ADDRESS</span>
+                    NO 1 JALAN KEMAJUAN BANDAR PENAWAR 81930 KOTA TINGGI , JOHOR 
+                </div>
+
+                <div>
+                    <span>NATIONALITY</span>
+                    MALAYSIAN 
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- SKILLS -->
+<section id="skills">
+
+    <p class="subtitle"></p>
+
+    <h2 class="section-title">MY SKILLS</h2>
+
+    <div class="skills-grid">
+
+        <div>
+            <div class="skill-info">
+                <span>Communication</span>
+                <span>85%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width:85%"></div>
+            </div>
+        </div>
+
+        <div>
+            <div class="skill-info">
+                <span>Teamwork</span>
+                <span>90%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width:90%"></div>
+            </div>
+        </div>
+
+        <div>
+            <div class="skill-info">
+                <span>Microsoft Office</span>
+                <span>75%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width:75%"></div>
+            </div>
+        </div>
+
+        <div>
+            <div class="skill-info">
+                <span>Creative Thinking</span>
+                <span>80%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width:80%"></div>
+            </div>
+        </div>
+
+        <div>
+            <div class="skill-info">
+                <span>Leadership</span>
+                <span>70%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width:70%"></div>
+            </div>
+        </div>
+
+        <div>
+            <div class="skill-info">
+                <span>Problem Solving</span>
+                <span>85%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width:85%"></div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+<section class="dark" id="education">
+
+    <p class="subtitle"></p>
+
+    <h2 class="section-title">EDUCATION</h2>
+
+    
+
+            <div>
+                <h3>TERTIERY EDUCATION</h3>
+                <p>
+                    UNIVERSITI TEKNOLOGI MARA , CAMPUS SEGAMAT JOHOR 
+                </p>
+            </div>
+
+        </div>
+
+       
+            <div>
+                <h3>SECONDRY EDUCATION</h3>
+                <p>
+                    SEKOLAH MENENGAH KEBANGSAAAN BANDAR PENAWAR
+                </p>
+            </div>
+
+        </div>
+
+        
+
+            <div>
+                <h3>PRIMARY EDUCATION</h3>
+                <p>
+                    SEKOLAH RENDAH KEBANGSAAN BANDAR PENAWAR 
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+
+    <p class="subtitle"></p>
+
+    <h2 class="section-title">EXPERIENCE</h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+
+            <div class="timeline-date">
+                2025 - 2026
+            </div>
+
+            <div>
+                <h3>WORK EXPERIENCE</h3>
+                <p>
+                    1. BARISTA AT STARBUCKS 
+                    2. F&B AT HARD ROCK HOTEL 
+                    3. CREW AS A EVENT IRONMAN 
+            
+                </p>
+            </div>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <div class="timeline-date">
+                2022 - 2026
+            </div>
+
+            <div>
+                <h3>SPORTS EXPERIENCE</h3>
+                <p>
+                    1. MSSM JOHOR 2022
+                    2. SUKMA JOHOR 2026
+                    3. SUKIPT UITM 2026 
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+
+    <p class="subtitle"></p>
+
+    <h2 class="section-title">PRECIOUS MOMENTS</h2>
+
+    <div class="gallery-grid">
+
+        <img src="gambar/gallery7.jpeg" alt="Gallery 1">
+
+        <img src="gambar/gallery9.jpeg" alt="Gallery 2">
+
+        <img src="gambar/gallery12.jpeg" alt="Gallery 3">
+
+        <img src="gambar/gallery6.jpeg" alt="Gallery 4">
+
+    </div>
+
+</section>
+
+<!-- VIDEO -->
+<section class="dark" id="video">
+
+    <p class="subtitle"></p>
+
+    <h2 class="section-title">MY VIDEO</h2>
+
+    <div class="video-container">
+
+        <video controls poster="images/video-cover.jpg">
+
+            <source src="video.mp4"
+            type="video/mp4">
+
+            Your browser does not support video.
+
+        </video>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="dark" id="contact">
+
+    <div class="contact">
+
+        <div>
+
+            <p class="subtitle"></p>
+
+            <h2>
+                LET'S<br>
+                TALK.
+            </h2>
+
+            <div class="contact-info">
+
+                Email: nurizuan05@gmail.com<br>
+                Instagram: mnurizuan13._<br>
+                Location: JOHOR , MALAYSIA
+
+            </div>
+
+        </div>
+
+        <form id="contactForm">
+
+            <input
+            type="text"
+            id="name"
+            placeholder="Your Name"
+            required>
+
+            <input
+            type="email"
+            id="email"
+            placeholder="Your Email"
+            required>
+
+            <textarea
+            id="message"
+            placeholder="Your Message"
+            required></textarea>
+
+            <button type="submit">
+                SEND MESSAGE →
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <p>© 2026 RizSites. PORTFOLIO</p>
+
+    <p>DESIGNED WITH PURPOSE</p>
+
+</footer>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="backgroundMusic" loop>
+    <source src="music/sound1.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicBtn">
+    ♫ PLAY MUSIC
+</button>
+
+<script>
+
+/* MOBILE MENU */
+
+const menuBtn = document.getElementById("menuBtn");
+const navbar = document.getElementById("navbar");
+
+menuBtn.addEventListener("click", function() {
+    navbar.classList.toggle("show");
+});
+
+document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", function() {
+        navbar.classList.remove("show");
+    });
+});
+
+
+/* SCROLL ANIMATION */
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+
+            entry.target.classList.add("active");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+
+/* BACKGROUND MUSIC */
+
+const music = document.getElementById("backgroundMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+musicBtn.addEventListener("click", async function() {
+
+    if(music.paused) {
+
+        try {
+            await music.play();
+            musicBtn.innerHTML = "♫ PAUSE MUSIC";
+        } catch(error) {
+            musicBtn.innerHTML = "ADD music.mp3";
+        }
+
+    } else {
+
+        music.pause();
+        musicBtn.innerHTML = "♫ PLAY MUSIC";
+
+    }
+
+});
+
+
+/* CONTACT FORM */
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+
+    const subject = encodeURIComponent(
+        "Portfolio Contact - " + name
+    );
+
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\nMessage: " + message
+    );
+
+    window.location.href =
+        "mailto:emailanda@gmail.com?subject=" +
+        subject + "&body=" + body;
+
+});
+
+
+/* ==================================================
+   ADDITIONAL SCROLL REVEAL ANIMATION
+================================================== */
+
+/* Apply animation to existing content without
+   changing the original HTML structure */
+
+const animatedElements = document.querySelectorAll(
+    "#about > *, " +
+    "#skills > *, " +
+    "#education > *, " +
+    "#experience > *, " +
+    "#gallery > *, " +
+    "#video > *, " +
+    "#contact > *, " +
+    ".about img, " +
+    ".about-text, " +
+    ".skills-grid > div, " +
+    ".timeline-item, " +
+    ".gallery-grid img, " +
+    ".contact > div, " +
+    ".contact form"
+);
+
+animatedElements.forEach((element, index) => {
+
+    if (!element.classList.contains("reveal")) {
+        element.classList.add("reveal");
+    }
+
+    element.style.transitionDelay =
+        (index % 4) * 0.12 + "s";
+
+    observer.observe(element);
+
+});
+
+
+/* GALLERY AND IMAGE ANIMATION */
+
+document.querySelectorAll(
+    ".about img, .gallery-grid img, .family-card img"
+).forEach(image => {
+
+    image.addEventListener("mouseenter", function() {
+        this.style.filter = "grayscale(0%)";
+    });
+
+    image.addEventListener("mouseleave", function() {
+        this.style.filter = "grayscale(100%)";
+    });
+
+});
+
+
+/* SKILLS ANIMATION WHEN SCROLLING */
+
+const skillSection = document.getElementById("skills");
+
+const skillObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            document.querySelectorAll(".skill-progress")
+            .forEach(bar => {
+
+                bar.style.animation = "none";
+
+                bar.offsetHeight;
+
+                bar.style.animation =
+                    "skillGrow 2s ease forwards";
+
+            });
+
+            skillObserver.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.3
+});
+
+skillObserver.observe(skillSection);
+
+
+/* PAGE LOAD ANIMATION */
+
+window.addEventListener("load", function() {
+
+    document.body.classList.add("page-loaded");
+
+});
+
+
+/* END OF ADDITIONAL ANIMATIONS */
+
+</script>
+
+</body>
+</html>
